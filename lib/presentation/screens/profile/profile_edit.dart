@@ -1023,7 +1023,7 @@ class _ProfileEditState extends State<ProfileEdit> {
                                 if (!detailTambahanTerbuka)
                                   Center(
                                     child: FractionallySizedBox(
-                                      widthFactor: 0.55,
+                                      widthFactor: 0.65,
                                       child: SizedBox(
                                         height: 40,
                                         child: OutlinedButton(
