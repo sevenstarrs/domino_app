@@ -116,7 +116,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     if (_loading) return;
     setState(() => _loading = true);
 
-    // loading sebentar, lalu masuk keranjang dan kembali ke menu
     await Future.delayed(const Duration(milliseconds: 900));
     CartService.instance.add(
       widget.product,
@@ -130,7 +129,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     Navigator.pop(context);
   }
 
-  // Tombol kotak putih kecil (kembali & hati)
   Widget _squareButton({required Widget child, required VoidCallback onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -154,7 +152,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
-  // Tombol − dan + untuk jumlah
   Widget _qtyButton({
     required IconData icon,
     required Color color,
@@ -176,7 +173,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
-  // Kartu pilihan ukuran (bisa dipilih)
   Widget _sizeCard(ProductSize s, bool selected, VoidCallback onTap) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -209,7 +205,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         ),
         child: Column(
           children: [
-            // ikon ukuran dari asset (kalau tidak ada, pakai ikon bawaan)
             CircleAvatar(
               radius: 22,
               backgroundColor: const Color(0xFFF2F2F2),
@@ -245,7 +240,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
-  // ---------------- CRUST: satu baris pilihan ----------------
   Widget _crustRow(CrustOption c, int i) {
     final selected = i == _crustIndex;
 
@@ -299,7 +293,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
-  // Kotak daftar crust (satu pilihan, atau banyak pilihan)
   Widget _crustList() {
     final crusts = _crusts;
 
@@ -326,7 +319,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
-  // ---------------- PROMO: satu kartu isi paket ----------------
   Widget _promoCard(PromoItem item) {
     return Container(
       padding: const EdgeInsets.all(10),
@@ -338,7 +330,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // gambar + badge panah atas
           Stack(
             children: [
               ProductImage(
@@ -371,7 +362,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   ),
                 ),
               ),
-              // badge panah atas
               Positioned(
                 top: 4,
                 right: 6,
@@ -392,7 +382,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ],
           ),
           const SizedBox(height: 10),
-          // nama + tombol Mengubah (hanya tampilan)
           Row(
             children: [
               Expanded(
@@ -428,7 +417,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           ),
           const SizedBox(height: 10),
 
-          // kotak abu Size + Crust
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(8),
@@ -518,10 +506,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
-  // ---------------- PIZZA: baris topping ----------------
   static const String _defaultToppingImage = 'assets/images/toping.png';
 
-  // Lingkaran kecil topping (gambar atau warna)
   Widget _toppingDot(Topping t) {
     final dot = Container(
       width: 22,
@@ -607,7 +593,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ================= GAMBAR + TOMBOL KEMBALI & HATI =================
             Stack(
               children: [
                 ProductImage(
@@ -644,7 +629,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ],
             ),
 
-            // ================= JUDUL & DESKRIPSI =================
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
               child: Column(
@@ -667,7 +651,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   ),
 
                   if (_isPromo) ...[
-                    // ================= PROMO: PILIH PIZZA ANDA =================
                     const SizedBox(height: 8),
                     Row(
                       children: [
@@ -714,7 +697,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     const Divider(height: 1, color: Color(0xFFE0E0E0)),
                     const SizedBox(height: 12),
 
-                    // ================= SIZE =================
                     _heading('Size'),
                     const SizedBox(height: 2),
                     Row(
@@ -740,12 +722,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     ),
                     const SizedBox(height: 12),
 
-                    // ================= CRUST =================
                     _heading('Crust'),
                     const SizedBox(height: 12),
                     _crustList(),
 
-                    // ================= TOPPING (khusus pizza) =================
                     if (_hasToppings) ...[
                       const SizedBox(height: 12),
                       _heading('Topping'),
@@ -783,7 +763,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         ),
       ),
 
-      // ================= JUMLAH TOTAL & TOMBOL KERANJANG =================
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
           color: Colors.white,

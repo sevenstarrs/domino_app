@@ -49,14 +49,14 @@ class _HomeScreenState extends State<HomeScreen> {
   int _bannerIndex = 0;
   final PageController _pageController = PageController();
   Timer? _timer;
-  bool _takeaway = true;   // true = Takeaway, false = Delivery
+  bool _takeaway = true;  
   bool get _isLogin => ProfileState.current.value != null;
   
   String get _sapaan {
     final nama = ProfileState.current.value?.name.trim() ?? '';
     if (nama.isEmpty) return "Hai Domino's lovers!";
 
-    final namaDepan = nama.split(' ').first;   // ambil kata pertama saja
+    final namaDepan = nama.split(' ').first;   
     return 'Hai, $namaDepan!';
   }
 
@@ -87,14 +87,14 @@ class _HomeScreenState extends State<HomeScreen> {
       sub: 'Beli 1 Medium HT Viral pilihan',
       oldPrice: 'Rp 80.000',
       price: 'Rp 50.909',
-      image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/21b5d2ef-fed2-43e0-8dd4-a104d2909288_718613_12029458_Papi_Nori.png?auto=format',   // ganti link
+      image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/21b5d2ef-fed2-43e0-8dd4-a104d2909288_718613_12029458_Papi_Nori.png?auto=format',   
     ),
     Product(
       title: 'Papi Mini',
       sub: '5 Pizza Mania',
       oldPrice: 'Rp 40.454',
       price: 'Rp 27.727',
-      image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/e31e3653-e4de-4705-96f1-0fcfc82d6519_227653_2a4a01af_Papi_Mini.png?auto=format',   // ganti link
+      image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/e31e3653-e4de-4705-96f1-0fcfc82d6519_227653_2a4a01af_Papi_Mini.png?auto=format',  
     ),
     Product(
       title: 'Papi Single',
@@ -118,14 +118,14 @@ class _HomeScreenState extends State<HomeScreen> {
       sub: '3 Medium HT/TC/PAN Viral/Premium',
       oldPrice: 'Rp 200.000',
       price: 'Rp 161.364',
-      image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/e1a9c2ce-206b-4779-b412-36aa0d7e5ce7_240949_bbefeff0_Papi_Trio.png?auto=format',   // ganti link
+      image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/e1a9c2ce-206b-4779-b412-36aa0d7e5ce7_240949_bbefeff0_Papi_Trio.png?auto=format',   
     ),
     Product(
       title: 'Papi Duo Large',
       sub: '2 Large Viral/Premium',
       oldPrice: 'Rp 272.726',
       price: 'Rp 170.909',
-      image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/35f469fc-8772-4f20-b172-7fff98607d80_240950_e0b2af52_Papi_Duo_Large.png?auto=format',   // ganti link
+      image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/35f469fc-8772-4f20-b172-7fff98607d80_240950_e0b2af52_Papi_Duo_Large.png?auto=format',  
     ),
   ];
 
@@ -135,14 +135,14 @@ class _HomeScreenState extends State<HomeScreen> {
     sub: '2 Medium CB Viral/Premium/Classic Pizza Rp 140.000 (Harga belum termasuk pajak)',
     oldPrice: 'Rp 218.184',
     price: 'Rp 140.000',
-    image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/4046cbcb-e038-41d7-b1a4-8f51705a01e5_227651_5f034606_Papi_Duo_Cheeseburst.png?auto=format',   // ganti link
+    image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/4046cbcb-e038-41d7-b1a4-8f51705a01e5_227651_5f034606_Papi_Duo_Cheeseburst.png?auto=format',   
   ),
   Product(
     title: 'Papi Duo Double Cheeseburst',
     sub: '2 Medium Double CB Viral/Premium/Classic Pizza Rp 148.182 (Harga belum termasuk pajak)',
     oldPrice: 'Rp 227.274',
     price: 'Rp 148.182',
-    image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/5d0cb6af-9c55-40dc-bb8b-2000535b3068_231671_e0254b63_Papi_Duo_Double_Cheeseburst.png?auto=format',   // ganti link
+    image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/5d0cb6af-9c55-40dc-bb8b-2000535b3068_231671_e0254b63_Papi_Duo_Double_Cheeseburst.png?auto=format',  
   ),
 ];
 
@@ -153,7 +153,6 @@ class _HomeScreenState extends State<HomeScreen> {
     _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
       if (!_pageController.hasClients) return;
 
-      // pindah ke banner berikutnya, kembali ke awal kalau sudah di ujung
       final next = (_bannerIndex + 1) % _banners.length;
 
       _pageController.animateToPage(
@@ -187,8 +186,6 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: EdgeInsets.zero,
         children: [
           _hero(),
-          // semua konten di bawah banner digeser naik 48px,
-          // supaya kartu lokasi menimpa bagian bawah banner
           Transform.translate(
             offset: const Offset(0, -20),
             child: Column(
@@ -205,7 +202,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
               ),
             ),
-            // ruang tambahan di bawah supaya konten tidak tertutup bar keranjang
             ValueListenableBuilder<List<CartLine>>(
               valueListenable: CartService.instance.lines,
               builder: (_, lines, _) =>
@@ -213,7 +209,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-            // bar keranjang (sama seperti di tab Menu)
+            
             const CartBar(),
           ],
         );
@@ -257,8 +253,8 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                 decoration: BoxDecoration(
-                  color: Colors.black38,                     // latar gelap transparan
-                  borderRadius: BorderRadius.circular(20),   // bentuk pil
+                  color: Colors.black38,                     
+                  borderRadius: BorderRadius.circular(20),   
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -308,7 +304,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 8),
 
-          // tombol Delivery / Takeaway
           Row(
             children: [
               Expanded(
@@ -368,7 +363,6 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
 
-    // selain itu: kotak abu-abu seperti sebelumnya
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
@@ -430,16 +424,12 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Buka tab Menu pada kategori yang diketuk.
-  // Urutan item = urutan DummyData.categories (Promo, Pizza, Sides, Bread,
-  // Wings, Dessert, Drinks). Item ke-8 (See All) diarahkan ke Promo.
   void _bukaMenu(int index) {
     menuCategoryRequest.value = index < 7 ? index : 0;
     shellIndex.value = 1;
   }
 
   Widget _categories() {
-    // setiap item berisi ikon dan teks
     const items = [
       ('assets/icons_home/promo.webp', 'Promo'),
       ('assets/icons_home/pizza.webp', 'Pizza'),
@@ -499,7 +489,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-// header section (judul di kiri, "Lihat semua" di kanan) + isinya
   Widget _section(String judul, Widget isi) {
     return Padding(
       padding: const EdgeInsets.only(top: 20),
@@ -520,7 +509,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => shellIndex.value = 1, // pindah ke tab Menu
+                  onTap: () => shellIndex.value = 1, 
                   child: const Padding(
                     padding: EdgeInsets.symmetric(vertical: 4),
                     child: Text(
@@ -557,9 +546,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Cari produk Beranda di data Menu (berdasarkan nama). Hanya yang ada di
-  // tab Menu (Promo / Pizza / Sides / dst) yang punya halaman detail.
-  // Kalau tidak ketemu -> null -> tombol Tambah tidak bereaksi.
   model.Product? _cariDiMenu(String title) {
     final nama = title.trim().toLowerCase();
     bool cocok(model.Product p) => p.name.trim().toLowerCase() == nama;
@@ -584,10 +570,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Tombol "Tambah" Beranda.
-  // - produk ada di Menu  : buka halaman detail; kalau sudah ada di keranjang
-  //                         tampil "N barang"
-  // - produk tidak ada    : tombol tetap tampil tapi tidak bereaksi
   Widget _tombolTambah(Product p, {bool penuh = false}) {
     final produk = _cariDiMenu(p.title);
 
@@ -595,7 +577,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return SizedBox(
         width: penuh ? double.infinity : null,
         child: FilledButton(
-          onPressed: () {}, // tidak ada reaksi
+          onPressed: () {}, 
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.navy,
             minimumSize: const Size(0, 26),
@@ -673,7 +655,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // list geser ke samping
   Widget _productList(List<Product> items, double lebarKartu, {double tinggi = 245}) {
     return SizedBox(
       height: tinggi,
@@ -687,21 +668,18 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // satu kartu produk
   Widget _productCard(Product p, double lebar) {
     return Container(
       width: lebar,
-      padding: const EdgeInsets.all(10),                       // 8 -> 10
+      padding: const EdgeInsets.all(10),                       
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),               // 6 -> 12
-        border: Border.all(color: const Color(0xFFE0E3E8)),    // garis tipis
-        // boxShadow dihapus
+        borderRadius: BorderRadius.circular(12),               
+        border: Border.all(color: const Color(0xFFE0E3E8)),  
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // gambar mengambil sisa ruang (dibungkus Expanded)
           Expanded(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(8),
@@ -737,7 +715,7 @@ class _HomeScreenState extends State<HomeScreen> {
             p.oldPrice,
             style: const TextStyle(
               fontSize: 13,
-              color: AppColors.redDeep,                        // merah lebih pudar
+              color: AppColors.redDeep,                        
               decoration: TextDecoration.lineThrough,
             ),
           ),
@@ -754,20 +732,18 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // daftar vertikal Paket Pizza
   Widget _paketPizzaList() {
     return Column(
       children: [
         for (int i = 0; i < _paketPizza.length; i++)
           _productRow(
             _paketPizza[i],
-            garis: i != _paketPizza.length - 1,   // baris terakhir tanpa garis
+            garis: i != _paketPizza.length - 1,  
           ),
       ],
     );
   }
 
-  // satu baris produk: gambar di kiri, teks di kanan
   Widget _productRow(Product p, {bool garis = true}) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -780,7 +756,6 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // gambar
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: Image.network(
@@ -798,7 +773,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(width: 14),
 
-          // teks dan tombol
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -831,7 +805,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 8),
 
-                // tombol Tambah di kanan
                 Align(
                   alignment: Alignment.centerRight,
                   child: _tombolTambah(p),
@@ -847,7 +820,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _promoBox() {
     return Container(
       margin: const EdgeInsets.fromLTRB(18, 8, 18, 0),
-      padding: const EdgeInsets.all(2),                  // tebal border
+      padding: const EdgeInsets.all(2),                 
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
         gradient: const SweepGradient(
@@ -855,10 +828,10 @@ class _HomeScreenState extends State<HomeScreen> {
           colors: [
             AppColors.navy,
             AppColors.navy,
-            Color(0xFFDCE8F5),   // terang #1 (bawah, agak kiri)
+            Color(0xFFDCE8F5),   
             AppColors.navy,
             AppColors.navy,
-            Color(0xFFDCE8F5),   // terang #2 (atas, agak kanan)
+            Color(0xFFDCE8F5),  
             AppColors.navy,
             AppColors.navy,
           ],
@@ -867,10 +840,9 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       child: Material(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14.5),         // 16 - 1.5
+        borderRadius: BorderRadius.circular(14.5),        
         child: InkWell(
           onTap: () {
-            // nanti diisi: buka halaman kode promo
           },
           borderRadius: BorderRadius.circular(14.5),
           child: Padding(

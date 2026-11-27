@@ -10,7 +10,6 @@ class EmptyState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Gambar ikon motor
           Image.asset(
             'assets/images/ikon aktivitas.png',
             width: 160,
@@ -20,7 +19,6 @@ class EmptyState extends StatelessWidget {
 
           const SizedBox(height: 36),
 
-          // Judul
           const Text(
             'Ayo pesan\npizza',
             textAlign: TextAlign.center,
@@ -33,7 +31,6 @@ class EmptyState extends StatelessWidget {
 
           const SizedBox(height: 24),
 
-          // Deskripsi
           const Text(
             'Kami akan sangat senang melayani Anda!',
             textAlign: TextAlign.center,

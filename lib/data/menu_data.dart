@@ -6,10 +6,6 @@ import 'models/product.dart';
 class MenuData {
   MenuData._();
 
-  // =========================
-  // CATEGORY MENU
-  // =========================
-
   static const categories = [
     CategoryItem('Promo', Icons.local_offer, Color(0xFF3D8BFD), 
     image: 'assets/images/promo.jpg'),
@@ -29,14 +25,6 @@ class MenuData {
     image: 'assets/images/cat_pizza.jpg'),
   ];
 
-  // =========================
-  // SUB TAB PER KATEGORI
-  // =========================
-  // Kunci   = label kategori (harus sama dengan CategoryItem di atas).
-  // Isinya  = nama sub tab, dan SETIAP nama harus ada sebagai kunci di
-  //           productsBySubCategory (kalau beda satu huruf, halamannya kosong).
-  // Kategori yang tidak ada di sini (mis. Promo) memakai menuProducts.
-  // Kategori yang sub tab-nya cuma satu tidak menampilkan baris sub tab.
   static const subTabs = <String, List<String>>{
     'Pizza': ['Sultan Pizza', 'Viral', 'Premium', 'Classic'],
     'Sides': ['Sides', 'Pasta'],
@@ -45,10 +33,6 @@ class MenuData {
     'Dessert': ['Dessert'],
     'Drinks': ['Drinks'],
   };
-
-  // =========================
-  // HOME SCREEN
-  // =========================
 
   static const todaysSpecial = [
     Product(
@@ -225,9 +209,6 @@ class MenuData {
     ],
   };
 
-  // =========================
-  // TOPPING
-  // =========================
     static const _crustsMedium = [
       CrustOption('Classic Handtossed'),
       CrustOption('Filled Chili Mozzarella', price: 13636),
@@ -277,15 +258,8 @@ class MenuData {
           Topping('Beef Pepperoni', free: false, image: 'assets/images/beef.png'),
           Topping('Beef Rasher', free: false, image: 'assets/images/beef rasher.png'),
            ];
-     
-  // =========================
-  // PRODUCT BY SUB CATEGORY
-  // =========================
 
   static const productsBySubCategory = <String, List<Product>>{
-
-    // PIZZA
-
     'Sultan Pizza': [
       Product(
         name: 'XL Cheese Vocano Meatmax',
@@ -547,8 +521,6 @@ class MenuData {
       ),
     ],
 
-    // SIDES
-
     'Sides': [
       Product(
         name: 'Tasty Creamy Beef Sausage',
@@ -604,8 +576,6 @@ class MenuData {
         image: 'assets/images/pasta3.jpg'
       ),
     ],
-
-    // BREAD
 
     'Bread': [
       Product(
@@ -663,8 +633,6 @@ class MenuData {
         image: 'assets/images/rice3.jpg'
       ),
     ],
-
-    // WINGS
 
     'Wings': [
       Product(
@@ -734,8 +702,6 @@ class MenuData {
       ),
     ],
 
-    // DESSERT
-
     'Dessert': [
       Product(
         name: 'Chococic Rolls',
@@ -762,8 +728,6 @@ class MenuData {
         image: 'assets/images/Dessert3.jpg'
       ),
     ],
-
-    // DRINKS
 
     'Drinks': [
       Product(

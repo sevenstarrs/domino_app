@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import '../../data/models/user_profile.dart';
 import '../../data/repositories/profile_repository.dart';
 
-/// Profil aktif. UI mendengarkan [current]; null = belum ada profil (tamu).
 class ProfileState {
   ProfileState._();
 
@@ -16,7 +15,6 @@ class ProfileState {
     current.value = await _repo.get();
   }
 
-  /// Insert kalau belum punya id, update kalau sudah.
   static Future<void> save(UserProfile p) async {
     current.value = p.id == null ? await _repo.create(p) : await _repo.update(p);
   }

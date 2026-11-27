@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
-/// Bottom navbar custom: ikon + label + garis bawah tab aktif dengan glow biru.
-///
-/// Semua jarak memakai nilai tetap (dp) di dalam widget ini, dan area gesture/
-/// tombol sistem ditangani SafeArea, jadi spasinya sama di semua HP.
-/// Ubah angka di bagian "KONSTANTA" kalau mau geser-geser spasinya.
 class GlowBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -40,17 +35,15 @@ Widget _icon(_NavItem item, bool aktif) {
     color: aktif ? AppColors.primary : _inactive,
   );
 }
-  // ---------- KONSTANTA ----------
-  static const double _topPad = 10; // atas ikon
+  static const double _topPad = 10; 
   static const double _iconSize = 28;
-  static const double _iconLabelGap = 4; // ikon -> label
-  static const double _labelBarGap = 12; // label -> garis
+  static const double _iconLabelGap = 4; 
+  static const double _labelBarGap = 12; 
   static const double _barHeight = 5;
-  static const double _bottomPad = 14; // garis -> tepi bawah
-  static const double _barWidthFactor = 0.85; // lebar garis dari lebar tab
+  static const double _bottomPad = 14; 
+  static const double _barWidthFactor = 0.85; 
   static const Color _inactive = Color(0xFF666666);
   static const Color _glow = Color(0x594A9BE0);
-  // --------------------------------
 
 static const _items = <_NavItem>[
   _NavItem('Beranda',
@@ -91,7 +84,6 @@ static const _items = <_NavItem>[
               return Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  // garis + glow (digambar paling bawah supaya tidak menimpa teks)
                   AnimatedPositioned(
                     duration: const Duration(milliseconds: 250),
                     curve: Curves.easeOutCubic,
@@ -113,7 +105,6 @@ static const _items = <_NavItem>[
                       ),
                     ),
                   ),
-                  // ikon + label
                   Padding(
                     padding: const EdgeInsets.only(
                       bottom: _barHeight + _labelBarGap,
@@ -158,10 +149,10 @@ static const _items = <_NavItem>[
 
 class _NavItem {
   final String label;
-  final IconData? icon;          // dipakai kalau tidak pakai gambar (Profil)
+  final IconData? icon;         
   final IconData? selectedIcon;
-  final String? asset;           // gambar saat tidak aktif
-  final String? selectedAsset;   // gambar saat aktif
+  final String? asset;           
+  final String? selectedAsset;   
   const _NavItem(
     this.label, {
     this.icon,

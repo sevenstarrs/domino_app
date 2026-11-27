@@ -55,7 +55,6 @@ class _SearchScreenState extends State<SearchScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // HEADER SEARCH
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 14,
@@ -176,7 +175,7 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
 
       bottomNavigationBar: GlowBottomNav(
-        currentIndex: 1, // tab Menu
+        currentIndex: 1, 
         onTap: _goToTab,
       ),
     );

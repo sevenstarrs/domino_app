@@ -25,7 +25,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
     'Dibatalkan'
   ];
 
-  // Data pesanan contoh
   final List<Map<String, dynamic>> _orders = [
     {
       'number': '1774513631',
@@ -144,7 +143,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
     );
   }
 
-  // Menampilkan pesanan sesuai filter
   List<Map<String, dynamic>> get _filteredOrders {
   if (_filter == 0) {
     return _orders;
@@ -163,7 +161,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
   return [];
 }
 
-  // Kartu pesanan
   Widget _orderCard(Map<String, dynamic> order) {
     final bool completed = order['type'] == 'completed';
 
@@ -178,7 +175,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Nomor pesanan
           Row(
             children: [
               const Text(
@@ -211,7 +207,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
           const Divider(height: 20),
 
-          // Nama restoran dan status
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -230,7 +225,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
           const SizedBox(height: 12),
 
-          // Menu dan tanggal
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -264,7 +258,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
           const SizedBox(height: 14),
 
-          // Harga
           Row(
             children: [
               Text(
@@ -286,7 +279,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
           const SizedBox(height: 14),
           const Divider(),
 
-          // Progress atau rating
           if (!completed)
             _orderProgress(order['step'])
           else
@@ -296,7 +288,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
     );
   }
 
-  // Label status pesanan
   Widget _statusBadge(Map<String, dynamic> order) {
     final bool completed = order['type'] == 'completed';
 
@@ -333,7 +324,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
     );
   }
 
-  // Progress pesanan
   Widget _orderProgress(int activeStep) {
     final steps = [
       'Pesanan\nditerima',
@@ -407,7 +397,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
     );
   }
 
-  // Penilaian pesanan selesai
   Widget _ratingSection() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
@@ -442,7 +431,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
     );
   }
 
-  // Daftar semua pesanan
   Widget _orderList() {
     final orders = _filteredOrders;
 
@@ -464,8 +452,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        // Header (segment + filter) selalu tampil. Isi tab Memesan ikut status
-        // akun: ada profil -> daftar pesanan, belum ada / dihapus -> "Ayo pesan pizza"
         child: ValueListenableBuilder<UserProfile?>(
           valueListenable: ProfileState.current,
           builder: (context, profil, _) {
@@ -491,7 +477,6 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
                 Expanded(
                   child: _tab == 0
-                      // Memesan: tanpa akun -> "Ayo pesan pizza"
                       ? (adaAkun ? _orderList() : const EmptyState())
                       : const Center(
                               child: Text(

@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import '../../data/cart_service.dart';
 import '../screens/cart/cart_screen.dart';
 
-/// Bar hijau "N barang di keranjang" di bagian bawah layar.
-/// Muncul kalau keranjang tidak kosong; diketuk -> buka halaman Keranjang.
-/// Dipakai di Beranda (tampilannya sama dengan bar di tab Menu).
 class CartBar extends StatelessWidget {
   const CartBar({super.key});
 

@@ -370,7 +370,6 @@ class _CartScreenState extends State<CartScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // "Kirim ke": sementara tidak ada reaksi saat diketuk
           GestureDetector(
             child: Container(
               constraints: const BoxConstraints(minHeight: 38),
@@ -725,7 +724,6 @@ class _CartScreenState extends State<CartScreen> {
         errorBuilder: (_, _, _) => kotak(),
       );
     } else if (product.image != null && product.image!.trim().isNotEmpty) {
-      // foto asset yang sama dengan yang tampil di halaman Menu
       gambar = Image.asset(
         product.image!,
         width: 78,
@@ -796,7 +794,6 @@ class _CartScreenState extends State<CartScreen> {
                       ),
                     ),
                     if (!isExtra)
-                      // ikon edit: sementara tidak ada reaksi saat diketuk
                       Padding(
                         padding: const EdgeInsets.only(left: 5),
                         child: _assetIcon(

@@ -1,7 +1,6 @@
 
 import 'package:flutter/material.dart';
 
-/// Satu pilihan ukuran produk, misalnya "5 Pieces", "1 Liter", "390 ml".
 class ProductSize {
   final String label;
   final int? price;
@@ -26,27 +25,23 @@ class ProductSize {
 
 class CrustOption {
   final String name;
-  final int price; // 0 = Bebas
+  final int price; 
   final String? image;
 
   const CrustOption(this.name, {this.price = 0, this.image});
 }
 
-/// Satu menu di dalam paket promo (mis. "Bread Stick" di Papi Uno).
-/// Satu promo berisi beberapa PromoItem (biasanya 2).
 class PromoItem {
   final String name;
   final String? image;
   final Color imageColor;
   final IconData imageIcon;
 
-  /// Teks di bagian Size, mis. "8 Pieces" atau "Medium".
   final String size;
   final IconData sizeIcon;
   final Color sizeIconColor;
   final String? sizeImage;
 
-  /// Teks di bagian Crust. Kosong = memakai nama menu.
   final String? crust;
 
   const PromoItem(
@@ -63,22 +58,15 @@ class PromoItem {
 
   String get crustName => crust ?? name;
 }
-
-/// Satu pilihan topping pada pizza.
 class Topping {
   final String name;
 
-  /// true = "Bebas" (gratis dan tercentang dari awal).
-  /// false = berbayar (tidak tercentang dari awal).
   final bool free;
 
-  /// Harga topping berbayar. Kosong = memakai Product.toppingPrice.
   final int? price;
 
-  /// Warna lingkaran kecil kalau belum ada gambar.
   final Color color;
 
-  /// Opsional: path gambar asset untuk lingkaran kecil.
   final String? image;
 
   const Topping(
@@ -97,33 +85,24 @@ class Product {
   final int? originalPrice;
   final bool customizable;
 
-  // URL gambar produk dari internet
   final String? imageUrl;
 
-  // Placeholder jika gambar belum tersedia
   final Color imageColor;
   final IconData imageIcon;
   final String? image;
 
-  /// Pilihan ukuran. Kosong = otomatis satu pilihan "1 Piece".
   final List<ProductSize> sizes;
 
-  /// Index ukuran yang terpilih saat halaman detail dibuka.
   final int defaultSize;
 
-  /// Teks di bagian "Crust". Kosong = memakai nama produk.
   final String? crust;
 
-  /// Isi paket promo. Kalau diisi, tombol Tambah membuka halaman promo.
   final List<PromoItem> promoItems;
 
-  /// Daftar topping. Kalau diisi, tombol Tambah membuka halaman pizza.
   final List<Topping> toppings;
 
-  /// Batas jumlah topping yang boleh dipilih.
   final int maxToppings;
 
-  /// Harga default per topping berbayar.
   final int toppingPrice;
 
   const Product({

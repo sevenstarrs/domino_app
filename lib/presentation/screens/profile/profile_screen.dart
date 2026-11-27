@@ -14,13 +14,11 @@ class _MenuRow {
   const _MenuRow(this.iconPath, this.color, this.title, [this.trailing]);
 }
 
-// HEADER PROFIL: data dari SQLite, seluruh kartu bisa ditekan
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Rebuild otomatis tiap profil di database berubah (create/update/delete)
     return ValueListenableBuilder<UserProfile?>(
       valueListenable: ProfileState.current,
       builder: (context, profil, _) {
@@ -165,7 +163,7 @@ class ProfileScreen extends StatelessWidget {
                     rows[i].iconPath,
                     width: 24,
                     height: 24,
-                    color: rows[i].color, // hapus baris ini kalau ikon sudah berwarna asli
+                    color: rows[i].color, 
                   ),
                   title: Text(
                     rows[i].title,
@@ -226,13 +224,10 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 const SizedBox(width: 90),
 
-                // Teks ikut status akun: belum ada profil / sudah dihapus -> Masuk,
-                // sudah ada profil (akun dibuat & data terisi) -> Keluar
                 ValueListenableBuilder<UserProfile?>(
                   valueListenable: ProfileState.current,
                   builder: (context, profil, _) => TextButton(
                     onPressed: () {},
-                    // Garis bawah dibuat dari border supaya ada jarak ke teks
                     child: Container(
                       padding: const EdgeInsets.only(bottom: 3),
                       decoration: const BoxDecoration(

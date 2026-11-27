@@ -1,7 +1,6 @@
 import '../local/database_helper.dart';
 import '../models/user_profile.dart';
 
-/// Lapisan antara UI dan database. UI tidak tahu soal SQL.
 class ProfileRepository {
   final _db = DatabaseHelper.instance;
   static const _table = DatabaseHelper.tableProfiles;
@@ -11,7 +10,6 @@ class ProfileRepository {
     return p.copyWith(id: id);
   }
 
-  /// Aplikasi ini hanya menyimpan satu profil (baris pertama).
   Future<UserProfile?> get() async {
     final rows = await _db.queryAll(_table);
     return rows.isEmpty ? null : UserProfile.fromMap(rows.first);

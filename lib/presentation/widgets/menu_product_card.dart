@@ -12,11 +12,6 @@ import 'product_image.dart';
 class MenuProductCard extends StatelessWidget {
   final Product product;
 
-  /// true = tombol "Tambah" membuka halaman detail (pilih ukuran/topping),
-  ///        lalu masuk keranjang lewat CartService. Tampil "N barang" kalau
-  ///        produk sudah ada di keranjang.
-  /// false = tombol "Tambah" langsung menambah 1 item ke keranjang
-  ///         dan membuka halaman Keranjang.
   final bool enableDetail;
 
   const MenuProductCard({
@@ -25,7 +20,6 @@ class MenuProductCard extends StatelessWidget {
     this.enableDetail = false,
   });
 
-  // Mode cepat: tambah 1 item lalu buka halaman Keranjang.
   void _tambahKeKeranjang(BuildContext context) {
     CartManager.instance.add(product);
 
@@ -37,7 +31,6 @@ class MenuProductCard extends StatelessWidget {
     );
   }
 
-  // Mode detail: buka halaman detail produk.
   void _openDetail(BuildContext context) {
     Navigator.push(
       context,
@@ -47,8 +40,6 @@ class MenuProductCard extends StatelessWidget {
     );
   }
 
-  // Tombol "Tambah" memakai AddButton asli. Kalau produk sudah ada di
-  // keranjang, tampil "N barang" dengan ukuran yang sama.
   Widget _actionButton(BuildContext context) {
     return ValueListenableBuilder<List<CartLine>>(
       valueListenable: CartService.instance.lines,

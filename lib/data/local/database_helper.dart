@@ -1,7 +1,6 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
-/// Pengelola koneksi SQLite (singleton) + operasi CRUD tingkat rendah.
 class DatabaseHelper {
   DatabaseHelper._();
   static final DatabaseHelper instance = DatabaseHelper._();
@@ -32,7 +31,6 @@ class DatabaseHelper {
           )
         ''');
       },
-      // Migrasi: database versi 1 (belum ada gender & anniversary) -> versi 2
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) {
           await db.execute('ALTER TABLE $tableProfiles ADD COLUMN gender TEXT');
@@ -43,25 +41,21 @@ class DatabaseHelper {
     );
   }
 
-  // CREATE
   Future<int> insert(String table, Map<String, Object?> row) async {
     final db = await database;
     return db.insert(table, row);
   }
 
-  // READ
   Future<List<Map<String, Object?>>> queryAll(String table) async {
     final db = await database;
     return db.query(table, orderBy: 'id ASC');
   }
 
-  // UPDATE
   Future<int> update(String table, int id, Map<String, Object?> row) async {
     final db = await database;
     return db.update(table, row, where: 'id = ?', whereArgs: [id]);
   }
 
-  // DELETE
   Future<int> delete(String table, int id) async {
     final db = await database;
     return db.delete(table, where: 'id = ?', whereArgs: [id]);

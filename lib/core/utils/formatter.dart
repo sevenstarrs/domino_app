@@ -1,4 +1,3 @@
-/// 120909 -> "Rp 120.909"
 String rupiah(int value) {
   final s = value.toString();
   final buf = StringBuffer();

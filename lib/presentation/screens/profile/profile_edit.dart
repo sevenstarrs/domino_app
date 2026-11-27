@@ -7,13 +7,6 @@ import '../../../core/state/profile_state.dart';
 import '../../../data/models/user_profile.dart';
 import '../../widgets/wheel_date_picker.dart';
 
-/// Profil tersimpan di SQLite lewat ProfileState.
-///
-/// Alur tombol:
-/// - Belum ada profil -> form langsung bisa diisi, tombol "Simpan Profile" (INSERT)
-/// - Sudah ada profil -> form terkunci (mode lihat), tombol "Ubah Profile"
-///     tekan "Ubah Profile" -> form terbuka, tombol jadi "Simpan Perubahan" (UPDATE)
-///     "Hapus Akun" selalu tampil (tidak ada tombol "Batal")
 class ProfileEdit extends StatefulWidget {
   const ProfileEdit({super.key});
 
@@ -45,17 +38,17 @@ class _ProfileEditState extends State<ProfileEdit> {
   ];
  static const _jenisKelaminList = ['Pria', 'Perempuan', 'Lainnya'];
 
-  String? _notif; // teks notifikasi sukses di atas tombol
+  String? _notif; 
   Timer? _notifTimer;
 
   _Negara negara = _daftarNegara.first;
   String get kodeNegara => negara.kode;
   String? jenisKelamin;
-  bool _pilihanGenderTerbuka = false; // daftar pilihan jenis kelamin sedang terbuka
+  bool _pilihanGenderTerbuka = false; 
   bool detailTambahanTerbuka = false;
 
-  UserProfile? _existing; // null = belum ada profil di database
-  late bool _modeEdit; // false = hanya melihat, true = boleh mengubah
+  UserProfile? _existing; 
+  late bool _modeEdit; 
   bool _menyimpan = false;
 
   String? _namaError;
@@ -65,11 +58,10 @@ class _ProfileEditState extends State<ProfileEdit> {
 
   static const Color primary = Color(0xFF205681);
   static const Color border = Color(0xFFE6E6E6);
-  static const Color teksInput = Color(0xFF8A8A8A); // teks input agak pudar
+  static const Color teksInput = Color(0xFF8A8A8A); 
   static const Color hintInput = Color(0xFFB5B5B5);
   static const Color abuAbu = Color(0xFFF2F2F2);
 
-  // Bayangan tipis supaya kotak input terlihat terang & timbul
   static final List<BoxShadow> _bayangan = [
     BoxShadow(
       color: Colors.black.withValues(alpha: 0.06),
@@ -78,19 +70,15 @@ class _ProfileEditState extends State<ProfileEdit> {
     ),
   ];
 
-  // Email yang sudah tersimpan dianggap terverifikasi: disamarkan & terkunci
   bool get _emailTerkunci => (_existing?.email ?? '').isNotEmpty;
 
   @override
   void initState() {
     super.initState();
     _existing = ProfileState.current.value;
-    _isiForm(_existing); // READ: isi form dari database
-    // Profil baru langsung bisa diisi; profil lama dimulai dari mode lihat
+    _isiForm(_existing); 
     _modeEdit = _existing == null;
-    // Huruf avatar ikut berubah saat mengetik nama
     namaController.addListener(() => setState(() {}));
-    // Ikon "i" tiap field hilang begitu field itu terisi
     for (final c in [
       tanggalController,
       teleponController,
@@ -114,19 +102,15 @@ class _ProfileEditState extends State<ProfileEdit> {
     super.dispose();
   }
 
-  /// Mengisi / mereset semua field dari data profil (atau kosong kalau null).
   void _isiForm(UserProfile? p) {
     namaController.text = p?.name ?? '';
     tanggalController.text = p?.birthDate ?? '';
     peringatanController.text = p?.anniversary ?? '';
-    // String kosong dianggap belum diisi (dropdown butuh null, bukan '')
     jenisKelamin = (p?.gender ?? '').trim().isEmpty ? null : p!.gender;
 
-    // phone disimpan lengkap dengan kode negara, mis. "+62812345678"
     final phone = p?.phone ?? '';
     var nomor = phone;
     negara = _daftarNegara.first;
-    // Cocokkan kode terpanjang dulu (mis. +62 sebelum +6)
     final urut = [..._daftarNegara]
       ..sort((a, b) => b.kode.length.compareTo(a.kode.length));
     for (final n in urut) {
@@ -140,7 +124,6 @@ class _ProfileEditState extends State<ProfileEdit> {
 
     emailController.text = (p?.email ?? '').isNotEmpty ? p!.maskedEmail : '';
 
-    // Sekali terbuka, tetap terbuka (juga setelah Batal / Simpan)
     detailTambahanTerbuka =
         detailTambahanTerbuka ||
         (p?.gender ?? '').isNotEmpty ||
@@ -193,10 +176,6 @@ class _ProfileEditState extends State<ProfileEdit> {
     if (tanggal != null) peringatanController.text = _formatTanggal(tanggal);
   }
 
-  /// Label field + ikon "i" kecil. Ikon tampil kalau:
-  /// - mode ubah (sudah menekan "Ubah Profile") -> SEMUA field tampil "i", atau
-  /// - mode lihat -> hanya field yang masih kosong ([kosong] true).
-  /// Tekan ikon -> petunjuk muncul di sampingnya.
   Widget label(String teks, {String? info, bool kosong = true}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 7),
@@ -225,7 +204,6 @@ class _ProfileEditState extends State<ProfileEdit> {
     );
   }
 
-  /// Pesan peringatan merah dengan ikon di bawah input.
   Widget pesanError(String? teks) {
     if (teks == null) return const SizedBox.shrink();
     return Padding(
@@ -245,8 +223,6 @@ class _ProfileEditState extends State<ProfileEdit> {
     );
   }
 
-  /// [bisaDiubah] false -> field tidak bisa diketik/ditekan.
-  /// [terkunci] true -> latar abu-abu (dipakai email yang sudah terverifikasi).
   Widget inputField({
     required TextEditingController controller,
     String? hint,
@@ -300,7 +276,6 @@ class _ProfileEditState extends State<ProfileEdit> {
     );
   }
 
-  /// Kotak teks statis untuk mode lihat (dipakai dropdown).
   Widget _kotakLihat(String teks, {double? lebar, bool hint = false}) {
     return Container(
       width: lebar,
@@ -320,7 +295,6 @@ class _ProfileEditState extends State<ProfileEdit> {
     );
   }
 
-  /// Bottom sheet "Pilih Kode Negara" dengan tombol X di atasnya.
   Future<void> pilihKodeNegara() async {
     final dipilih = await showModalBottomSheet<_Negara>(
       context: context,
@@ -331,7 +305,6 @@ class _ProfileEditState extends State<ProfileEdit> {
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Tombol tutup (X)
             GestureDetector(
               onTap: () => Navigator.pop(sheetContext),
               child: Container(
@@ -465,13 +438,11 @@ class _ProfileEditState extends State<ProfileEdit> {
     final kosong = jenisKelamin == null || jenisKelamin!.isEmpty;
     final teksPilihan = kosong ? 'Pilih Jenis Kelamin' : jenisKelamin!;
 
-    // Mode lihat: kotak statis, warna teks sama dengan mode ubah
     if (!_modeEdit) return _kotakLihat(teksPilihan, hint: kosong);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Kotak pilihan: tekan untuk buka / tutup daftar
         GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => setState(
@@ -499,7 +470,6 @@ class _ProfileEditState extends State<ProfileEdit> {
           ),
         ),
 
-        // Daftar pilihan muncul di bawah kotak (animasi buka / tutup)
         AnimatedSize(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeInOut,
@@ -528,14 +498,13 @@ class _ProfileEditState extends State<ProfileEdit> {
     );
   }
 
-  /// Satu baris pilihan jenis kelamin: teks di kiri, bulatan radio di kanan.
   Widget _barisGender(String j) {
     final dipilih = jenisKelamin == j;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => setState(() {
         jenisKelamin = j;
-        _pilihanGenderTerbuka = false; // tutup setelah memilih
+        _pilihanGenderTerbuka = false; 
       }),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 14),
@@ -624,7 +593,6 @@ class _ProfileEditState extends State<ProfileEdit> {
 
   void mulaiUbah() => setState(() => _modeEdit = true);
 
-  // CREATE (id null) atau UPDATE (id ada)
   Future<void> simpanProfil() async {
     if (!_validasi()) return;
     setState(() => _menyimpan = true);
@@ -649,8 +617,6 @@ class _ProfileEditState extends State<ProfileEdit> {
       await ProfileState.save(profil);
       if (!mounted) return;
 
-      // Muat ulang dari state supaya form menampilkan data yang tersimpan
-      // (termasuk email yang kini disamarkan & terkunci), lalu kunci lagi.
       _existing = ProfileState.current.value;
       _isiForm(_existing);
       setState(() {
@@ -667,7 +633,6 @@ class _ProfileEditState extends State<ProfileEdit> {
     }
   }
 
-  /// Tampilkan notifikasi kuning di atas tombol bawah selama 3 detik.
   void _tampilNotif(String teks) {
     _notifTimer?.cancel();
     setState(() => _notif = teks);
@@ -712,7 +677,6 @@ class _ProfileEditState extends State<ProfileEdit> {
     );
   }
 
-  // DELETE
   Future<void> hapusAkun() async {
     final konfirmasi = await showDialog<bool>(
       context: context,
@@ -741,8 +705,7 @@ class _ProfileEditState extends State<ProfileEdit> {
     if (konfirmasi != true) return;
     await ProfileState.delete();
     if (!mounted) return;
-    // Tampilkan notifikasi kuning yang sama, tahan sebentar, baru keluar
-    setState(() => _menyimpan = true); // kunci tombol selama notifikasi
+    setState(() => _menyimpan = true); 
     _tampilNotif('Akun berhasil dihapus');
     await Future.delayed(const Duration(milliseconds: 1500));
     if (!mounted) return;
@@ -759,7 +722,6 @@ class _ProfileEditState extends State<ProfileEdit> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // TOMBOL UTAMA: Ubah Profile -> (ditekan) -> Simpan Perubahan
         SizedBox(
           width: double.infinity,
           height: 48,
@@ -794,7 +756,6 @@ class _ProfileEditState extends State<ProfileEdit> {
           ),
         ),
 
-        // HAPUS AKUN: selalu tampil kalau profil sudah ada (mode lihat & ubah)
         if (adaProfil) ...[
           const SizedBox(height: 8),
           SizedBox(
@@ -836,7 +797,6 @@ class _ProfileEditState extends State<ProfileEdit> {
 
             return Column(
               children: [
-                // HEADER
                 Padding(
                   padding: EdgeInsets.fromLTRB(padding, 12, padding, 8),
                   child: Row(
@@ -863,7 +823,6 @@ class _ProfileEditState extends State<ProfileEdit> {
                   ),
                 ),
 
-                // KONTEN SCROLL
                 Expanded(
                   child: Stack(
                     fit: StackFit.expand,
@@ -876,7 +835,6 @@ class _ProfileEditState extends State<ProfileEdit> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                // FOTO PROFIL (huruf pertama nama)
                                 Center(
                                   child: Container(
                                     width: 92,
@@ -915,7 +873,6 @@ class _ProfileEditState extends State<ProfileEdit> {
 
                                 const SizedBox(height: 18),
 
-                                // NAMA
                                 label(
                                   'Nama',
                                   kosong: namaController.text.trim().isEmpty,
@@ -931,7 +888,6 @@ class _ProfileEditState extends State<ProfileEdit> {
 
                                 const SizedBox(height: 15),
 
-                                // TANGGAL LAHIR
                                 label(
                                   'Tanggal Lahir',
                                   kosong: tanggalController.text.trim().isEmpty,
@@ -950,7 +906,6 @@ class _ProfileEditState extends State<ProfileEdit> {
 
                                 const SizedBox(height: 15),
 
-                                // NOMOR TELEPON
                                 label(
                                   'Nomor Telepon',
                                   kosong: teleponController.text.trim().isEmpty,
@@ -993,7 +948,6 @@ class _ProfileEditState extends State<ProfileEdit> {
 
                                 const SizedBox(height: 15),
 
-                                // EMAIL (terkunci kalau sudah tersimpan)
                                 label(
                                   'Alamat Email',
                                   kosong: emailController.text.trim().isEmpty,
@@ -1018,8 +972,6 @@ class _ProfileEditState extends State<ProfileEdit> {
 
                                 const SizedBox(height: 18),
 
-                                // TOMBOL TAMBAHKAN DETAIL: tampil di mode lihat & ubah,
-                                // hilang setelah ditekan (field-nya tetap tampil)
                                 if (!detailTambahanTerbuka)
                                   Center(
                                     child: FractionallySizedBox(
@@ -1054,7 +1006,6 @@ class _ProfileEditState extends State<ProfileEdit> {
                                     ),
                                   ),
 
-                                // DETAIL TAMBAHAN: tetap tampil setelah dibuka
                                 if (detailTambahanTerbuka) ...[
                                   label(
                                     'Jenis Kelamin',
@@ -1086,7 +1037,7 @@ class _ProfileEditState extends State<ProfileEdit> {
                           ),
                         ),
                       ),
-                      // NOTIFIKASI: tepat di atas tombol bawah
+                      
                       Positioned(
                         left: padding,
                         right: padding,
@@ -1102,7 +1053,6 @@ class _ProfileEditState extends State<ProfileEdit> {
                   ),
                 ),
 
-                // TOMBOL BAWAH TETAP
                 Container(
                   width: double.infinity,
                   padding: EdgeInsets.fromLTRB(padding, 12, padding, 12),
@@ -1133,14 +1083,12 @@ class _ProfileEditState extends State<ProfileEdit> {
 }
 
 class _Negara {
-  final String iso; // kode negara 2 huruf untuk menggambar bendera
+  final String iso; 
   final String kode;
   final String nama;
   const _Negara(this.iso, this.kode, this.nama);
 }
 
-/// Ikon "i" kecil. Saat ditekan, petunjuk muncul DI SAMPING ikon
-/// (rata tengah secara vertikal) dan hilang sendiri setelah 3 detik.
 class _IkonInfo extends StatefulWidget {
   final String pesan;
   const _IkonInfo({required this.pesan});
@@ -1150,7 +1098,7 @@ class _IkonInfo extends StatefulWidget {
 }
 
 class _IkonInfoState extends State<_IkonInfo> {
-  static _IkonInfoState? _aktif; // hanya satu petunjuk terbuka sekaligus
+  static _IkonInfoState? _aktif; 
 
   final LayerLink _link = LayerLink();
   OverlayEntry? _entry;
@@ -1163,7 +1111,6 @@ class _IkonInfoState extends State<_IkonInfo> {
     _timer = Timer(const Duration(seconds: 4), _tutup);
   }
 
-  /// Tutup petunjuk. Normalnya memudar pelan dulu; [langsung] true = tanpa animasi.
   void _tutup({bool langsung = false}) {
     _timer?.cancel();
     final entry = _entry;
@@ -1176,7 +1123,7 @@ class _IkonInfoState extends State<_IkonInfo> {
       if (entry.mounted) entry.remove();
       return;
     }
-    terlihat?.value = false; // mulai memudar
+    terlihat?.value = false; 
     Timer(const Duration(milliseconds: 400), () {
       if (entry.mounted) entry.remove();
     });
@@ -1184,12 +1131,11 @@ class _IkonInfoState extends State<_IkonInfo> {
 
   void _buka() {
     if (_entry != null) {
-      _mulaiTimer(); // ditekan lagi -> hitung ulang durasi tampil
+      _mulaiTimer(); 
       return;
     }
     _aktif?._tutup();
 
-    // Lebar maksimal = sisa ruang di kanan ikon sampai tepi layar
     final box = context.findRenderObject() as RenderBox;
     final kanan = box.localToGlobal(Offset(box.size.width, 0)).dx;
     final lebarLayar = MediaQuery.of(context).size.width;
@@ -1252,7 +1198,6 @@ class _IkonInfoState extends State<_IkonInfo> {
     );
     Overlay.of(context).insert(_entry!);
     _aktif = this;
-    // Fade-in di frame berikutnya, lalu hilang pelan setelah beberapa detik
     WidgetsBinding.instance.addPostFrameCallback((_) {
       terlihat.value = true;
     });
@@ -1277,7 +1222,7 @@ class _IkonInfoState extends State<_IkonInfo> {
           child: Image.asset(
             'assets/icons/informasi.png',
             width: 16,
-            height: 16, // hapus kalau ikon sudah berwarna asli
+            height: 16, 
           ),
         ),
       ),
@@ -1285,7 +1230,6 @@ class _IkonInfoState extends State<_IkonInfo> {
   }
 }
 
-/// Bendera digambar manual (kotak berwarna), tanpa emoji / gambar.
 class _Bendera extends StatelessWidget {
   final String iso;
   final double lebar;
@@ -1330,14 +1274,12 @@ class _BenderaPainter extends CustomPainter {
     c.drawRect(Rect.fromLTWH(x, y, w, h), _p(col));
   }
 
-  /// Garis horizontal berwarna dengan bobot tinggi masing-masing.
   void _garisH(Canvas c, Size s, List<Color> warna, [List<double>? bobot]) {
     final b = bobot ?? List.filled(warna.length, 1.0);
     final total = b.fold<double>(0, (a, e) => a + e);
     double y = 0;
     for (var i = 0; i < warna.length; i++) {
       final tinggi = s.height * b[i] / total;
-      // +0.5 menutup celah antar garis akibat pembulatan
       _kotak(c, 0, y, s.width, tinggi + 0.5, warna[i]);
       y += tinggi;
     }
@@ -1538,7 +1480,6 @@ class _BenderaPainter extends CustomPainter {
         _kotak(c, 0, 0, w, h, _putih);
         _kotak(c, 0, 0, w * 0.25, h, merah);
         _kotak(c, w * 0.75, 0, w * 0.25, h, merah);
-        // Daun maple disederhanakan (setengah kanan, lalu dicerminkan)
         const kanan = [
           Offset(0, -1),
           Offset(0.18, -0.6),

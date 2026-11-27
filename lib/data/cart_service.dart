@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'models/product.dart';
 
-/// Format harga: 10000 -> "Rp 10.000"
 String rupiahText(int value) {
   final s = value.toString();
   final b = StringBuffer();

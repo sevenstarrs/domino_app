@@ -1,12 +1,11 @@
-/// Model satu baris tabel `profiles`.
 class UserProfile {
   final int? id;
   final String name;
-  final String? birthDate; // format DD-MM-YYYY
-  final String? phone; // lengkap dengan kode negara, mis. +62812...
+  final String? birthDate; 
+  final String? phone; 
   final String? email;
-  final String? gender; // Laki-laki / Perempuan
-  final String? anniversary; // Peringatan Tahunan, format DD-MM-YYYY
+  final String? gender; 
+  final String? anniversary; 
 
   const UserProfile({
     this.id,
@@ -57,10 +56,8 @@ class UserProfile {
         anniversary: m['anniversary'] as String?,
       );
 
-  /// Huruf pertama nama untuk avatar.
   String get initial => name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
 
-  /// "saechee@gmail.com" -> "sa*****@*****.com"
   String get maskedEmail {
     final e = email;
     if (e == null || !e.contains('@')) return e ?? '';

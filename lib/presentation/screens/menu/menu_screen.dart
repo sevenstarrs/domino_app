@@ -48,8 +48,6 @@ class _MenuScreenState extends State<MenuScreen> {
     menuCategoryRequest.addListener(_onCategoryRequest);
   }
 
-  // Dipanggil dari Beranda: buka kategori tertentu (tanpa animasi, karena tab ini
-  // sedang tersembunyi di IndexedStack saat permintaan masuk)
   void _onCategoryRequest() {
     final cat = menuCategoryRequest.value;
     if (cat == null) return;
@@ -89,7 +87,6 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  // Pindah ke kategori/sub tab tertentu (dipanggil saat di-tap)
   Future<void> _goTo(int cat, int sub) async {
     final target = _pageMap.indexOf((cat, sub));
     if (target < 0) return;
@@ -109,7 +106,6 @@ class _MenuScreenState extends State<MenuScreen> {
     _isAnimating = false;
   }
 
-  // Dipanggil PageView saat user selesai swipe
   void _onPageChanged(int index) {
     if (_isAnimating) return;
 
@@ -327,7 +323,6 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  // Satu halaman PageView = daftar produk saja
   Widget _buildPage(int index) {
     final cats = MenuData.categories.take(7).toList();
     final (c, s) = _pageMap[index];
@@ -383,7 +378,6 @@ class _MenuScreenState extends State<MenuScreen> {
               ),
             ),
 
-            // Baris sub tab hanya tampil kalau ada lebih dari satu pilihan
             if (subTabs.length > 1)
               _subTabs(subTabs),
 

@@ -5,8 +5,6 @@ const _namaBulan = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-/// Dialog pilih tanggal model roda (hari | bulan | tahun), seperti di app asli.
-/// Mengembalikan null kalau ditekan Cancel.
 Future<DateTime?> showWheelDatePicker(
   BuildContext context, {
   required DateTime initialDate,
@@ -57,7 +55,6 @@ class _WheelDatePickerDialogState extends State<_WheelDatePickerDialog> {
 
   DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
-  /// Paksa tanggal berada di antara firstDate dan lastDate.
   DateTime _kunci(DateTime d) {
     final awal = _dateOnly(widget.firstDate);
     final akhir = _dateOnly(widget.lastDate);
@@ -88,8 +85,6 @@ class _WheelDatePickerDialogState extends State<_WheelDatePickerDialog> {
     super.dispose();
   }
 
-  /// Dipanggil tiap roda berubah: rapikan hari (mis. 31 Feb -> 28/29 Feb)
-  /// dan batas tanggal, lalu geser roda ke nilai yang sudah dikoreksi.
   void _koreksi() {
     final maxHari = DateTime(_year, _month + 1, 0).day;
     final hari = _day > maxHari ? maxHari : _day;
@@ -128,7 +123,6 @@ class _WheelDatePickerDialogState extends State<_WheelDatePickerDialog> {
           ListWheelScrollView.useDelegate(
             controller: controller,
             itemExtent: _tinggiItem,
-            diameterRatio: 100, // hampir datar, seperti di app asli
             physics: const FixedExtentScrollPhysics(),
             onSelectedItemChanged: onChanged,
             childDelegate: ListWheelChildBuilderDelegate(
@@ -150,7 +144,6 @@ class _WheelDatePickerDialogState extends State<_WheelDatePickerDialog> {
               },
             ),
           ),
-          // Dua garis di atas & bawah item terpilih
           IgnorePointer(
             child: Center(
               child: Container(
@@ -187,7 +180,6 @@ class _WheelDatePickerDialogState extends State<_WheelDatePickerDialog> {
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 24),
-            // Lebar roda dibagi dengan flex, bukan angka piksel
             Row(
               children: [
                 const Spacer(flex: 1),

@@ -17,7 +17,6 @@ class LocationScreen extends StatelessWidget {
           return Stack(
             fit: StackFit.expand,
             children: [
-              // ================= PETA (gambar tiruan) =================
               Positioned(
                 top: 0,
                 left: 0,
@@ -29,7 +28,6 @@ class LocationScreen extends StatelessWidget {
                       child: CustomPaint(painter: _FakeMapPainter()),
                     ),
 
-                    // Lingkaran radius + pin
                     Center(
                       child: SizedBox(
                         width: 280,
@@ -75,7 +73,6 @@ class LocationScreen extends StatelessWidget {
                       ),
                     ),
 
-                    // Tombol "lokasi saya" (tampilan saja)
                     Positioned(
                       left: 14,
                       bottom: 44,
@@ -94,7 +91,6 @@ class LocationScreen extends StatelessWidget {
                       ),
                     ),
 
-                    // Tombol zoom + / - (tampilan saja)
                     Positioned(
                       right: 14,
                       bottom: 44,
@@ -128,7 +124,6 @@ class LocationScreen extends StatelessWidget {
                 ),
               ),
 
-              // ================= BAR ATAS (back + lokasi) =================
               Positioned(
                 top: 0,
                 left: 0,
@@ -138,7 +133,6 @@ class LocationScreen extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(14, 12, 14, 0),
                   child: Row(
                     children: [
-                      // Tombol kembali (BERFUNGSI)
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () => Navigator.pop(context),
@@ -165,7 +159,6 @@ class LocationScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
 
-                      // Bar lokasi (tampilan saja)
                       Expanded(
                         child: Container(
                           height: 40,
@@ -223,7 +216,6 @@ class LocationScreen extends StatelessWidget {
                 ),
               ),
 
-              // ================= PANEL BAWAH "TOKO TERDEKAT" =================
               Positioned(
                 left: 0,
                 right: 0,
@@ -333,17 +325,14 @@ class LocationScreen extends StatelessWidget {
   }
 }
 
-/// Gambar peta tiruan bergaya mode gelap (tanpa package Google Maps).
 class _FakeMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    // Latar
     canvas.drawRect(
       Offset.zero & size,
       Paint()..color = const Color(0xFF1A2A44),
     );
 
-    // Blok bangunan acak (hasilnya selalu sama karena seed tetap)
     final rnd = math.Random(11);
     final blockPaint = Paint()..color = const Color(0xFF243756);
     const cell = 30.0;
@@ -363,7 +352,6 @@ class _FakeMapPainter extends CustomPainter {
       }
     }
 
-    // Jalan-jalan
     final thin = Paint()
       ..color = const Color(0xFF2E4466)
       ..strokeWidth = 3
@@ -378,7 +366,6 @@ class _FakeMapPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    // Gang kecil
     canvas.drawLine(Offset(w * 0.52, 0), Offset(w * 0.50, h), thin);
     canvas.drawLine(Offset(w * 0.30, h * 0.15), Offset(w * 0.34, h), thin);
     canvas.drawLine(Offset(w * 0.62, h * 0.20), Offset(w * 0.86, h * 0.20), thin);
@@ -387,11 +374,9 @@ class _FakeMapPainter extends CustomPainter {
     canvas.drawLine(Offset(0, h * 0.20), Offset(w * 0.30, h * 0.02), thin);
     canvas.drawLine(Offset(w * 0.10, h * 0.85), Offset(w * 0.30, h * 0.62), thin);
 
-    // Jalan utama
     canvas.drawLine(Offset(0, h * 0.64), Offset(w * 0.86, h * 0.58), main);
     canvas.drawLine(Offset(w * 0.88, 0), Offset(w * 0.84, h), main);
 
-    // Nama jalan
     _label(canvas, 'Gg. Bangau Jaya', Offset(w * 0.59, h * 0.12), -0.08);
     _label(canvas, 'Gg. Sejahtera', Offset(w * 0.62, h * 0.30), -0.1);
     _label(canvas, 'Jl. Kamboja', Offset(w * 0.26, h * 0.65), -0.2);
